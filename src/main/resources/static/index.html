@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <title>Sistema de Restaurante</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 1rem;
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            font-family: monospace;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido al Sistema de Restaurante</h1>
+        <p>La aplicación se está ejecutando correctamente en el puerto 8080.</p>
+        <div class="status">
+            <p>Estado: Conectado correctamente</p>
+            <p>Servidor: <span id="serverStatus">En línea</span></p>
+            <p>Última actualización: <span id="lastUpdate">Cargando...</span></p>
+        </div>
+        <a href="/login" class="btn">Iniciar Sesión</a>
+        <button onclick="checkStatus()" class="btn" style="margin-left: 10px; background-color: #6c757d;">Verificar Estado</button>
+        <div style="margin-top: 20px;">
+            <p>¿No puedes iniciar sesión? Prueba con:</p>
+            <p>Usuario: <strong>admin</strong></p>
+            <p>Contraseña: <strong>admin123</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Actualizar la hora de la última actualización
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleTimeString();
+        }
+
+        // Verificar el estado del servidor
+        async function checkStatus() {
+            const statusElement = document.getElementById('serverStatus');
+            statusElement.textContent = 'Verificando...';
+            
+            try {
+                const response = await fetch('api/test/status');
+                if (response.ok) {
+                    statusElement.textContent = 'En línea';
+                    statusElement.style.color = 'green';
+                } else {
+                    statusElement.textContent = 'Error: ' + response.status;
+                    statusElement.style.color = 'red';
+                }
+            } catch (error) {
+                statusElement.textContent = 'Error de conexión';
+                statusElement.style.color = 'red';
+            }
+            
+            updateTime();
+        }
+
+        // Inicializar
+        updateTime();
+        // Verificar el estado al cargar la página
+        checkStatus();
+    </script>
+</body>
+</html>

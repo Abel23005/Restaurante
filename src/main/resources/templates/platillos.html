@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Platillos - Sistema de Restaurante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="bi bi-menu-button"></i> Gestión de Platillos</h4>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPlatillo">
+                            <i class="bi bi-plus-circle"></i> Nuevo Platillo
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th>Precio</th>
+                                        <th>Categoría</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="platillosTable">
+                                    <tr>
+                                        <td colspan="7" class="text-center">Cargando platillos...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Platillo -->
+    <div class="modal fade" id="modalPlatillo" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPlatilloTitle">Nuevo Platillo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="platilloForm">
+                        <input type="hidden" id="platilloId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="nombrePlatillo" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombrePlatillo" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="categoriaPlatillo" class="form-label">Categoría</label>
+                                <select class="form-select" id="categoriaPlatillo" required>
+                                    <option value="">Seleccionar categoría...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcionPlatillo" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcionPlatillo" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="precioPlatillo" class="form-label">Precio</label>
+                                <input type="number" class="form-control" id="precioPlatillo" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="imagenPlatillo" class="form-label">URL de Imagen</label>
+                                <input type="url" class="form-control" id="imagenPlatillo">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="estadoPlatillo" checked>
+                                <label class="form-check-label" for="estadoPlatillo">
+                                    Activo
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="savePlatillo()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/auth.js}"></script>
+    <script th:src="@{/js/app.js}"></script>
+    <script th:src="@{/js/platillos.js}"></script>
+</body>
+</html>
+
